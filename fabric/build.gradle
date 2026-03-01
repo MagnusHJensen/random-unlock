@@ -41,7 +41,7 @@ loom {
 
 modrinth {
     token = System.getenv("MODRINTH_TOKEN")
-    projectId = "1rhw3Wyu" // Required, must be a string, ID of Modrinth project
+    projectId = "bzc3Zdye" // Required, must be a string, ID of Modrinth project
     versionName = "${mod_name} (Fabric) - v${version} - ${minecraft_version}"
     versionType = "release"
     uploadFile = remapJar
@@ -54,7 +54,7 @@ curseforge {
     project {
         apiKey = System.getenv("CURSEFORGE_TOKEN")
 
-        id = "1343005"
+        id = "1475397"
         releaseType = "release"
 
 
