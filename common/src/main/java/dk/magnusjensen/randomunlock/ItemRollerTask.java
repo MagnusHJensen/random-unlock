@@ -50,11 +50,12 @@ public class ItemRollerTask implements Runnable {
         Services.NETWORK.sendToPlayer(player, new RollItemPacket(itemToUnlock.key().location(), 5)); // TODO: Always 5? remove from packet if that is the case
         var scheduler = Executors.newSingleThreadScheduledExecutor();
         Holder.Reference<Item> finalItemToUnlock = itemToUnlock;
+        Item finalItemRollingFor = BuiltInRegistries.ITEM.get(itemRollingFor);
         scheduler.schedule(() -> {
-            Constants.LOG.info("Player {} unlocked item {}, with a roll for {}.", player.getName().getString(), itemToUnlock, itemRollingFor);
+            Constants.LOG.info("Player {} unlocked item {}, with a roll for {}.", player.getName().getString(), finalItemToUnlock.key().location(), itemRollingFor);
             data.unlockItem(finalItemToUnlock.key().location(), itemRollingFor);
             Services.ATTACHMENT.setPlayerAttachmentSync(player, data, PlayerAttachment.ID);
-            player.sendSystemMessage(Component.literal("You unlocked ").append(Component.translatable(finalItemToUnlock.value().getDescriptionId())).append(Component.literal(" by picking up " + itemRollingFor + "!")).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
+            player.sendSystemMessage(Component.literal("You unlocked ").append(Component.translatable(finalItemToUnlock.value().getDescriptionId())).append(Component.literal(" by picking up ")).append(Component.translatable(finalItemRollingFor.getDescriptionId())).append(Component.literal("!")).withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY));
             scheduler.shutdown();
         }, 5, TimeUnit.SECONDS);
     }
