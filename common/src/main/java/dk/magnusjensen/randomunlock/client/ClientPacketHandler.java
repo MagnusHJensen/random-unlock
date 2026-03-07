@@ -6,6 +6,7 @@ import dk.magnusjensen.randomunlock.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 
 public class ClientPacketHandler {
     public static void handleRollItemPacket(RollItemPacket packet) {
@@ -16,6 +17,7 @@ public class ClientPacketHandler {
 
         var unlockableItems = BuiltInRegistries.ITEM.stream()
             .filter(item -> item != Items.AIR)
+            .filter(item -> !(item instanceof SpawnEggItem))
             .filter(item -> !unlockedItems.contains(BuiltInRegistries.ITEM.getKey(item)))
             .map(BuiltInRegistries.ITEM::getKey).toList();
 

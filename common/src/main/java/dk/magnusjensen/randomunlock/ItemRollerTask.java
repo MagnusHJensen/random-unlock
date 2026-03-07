@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -41,7 +42,9 @@ public class ItemRollerTask implements Runnable {
         Holder.Reference<Item> itemToUnlock = null;
         while (itemToUnlock == null || unlockedItems.contains(itemToUnlock)) {
             var randomItem = BuiltInRegistries.ITEM.getRandom(RandomSource.create());
-            if (randomItem.isPresent()) {
+            if (randomItem.isPresent() &&
+                !(randomItem.get().value() instanceof SpawnEggItem)) {
+                // Don't allow spawn eggs.
                 itemToUnlock = randomItem.get();
             }
         }

@@ -1,0 +1,4 @@
+accessWidener v2 named
+
+accessible field net/minecraft/world/inventory/FurnaceResultSlot player Lnet/minecraft/world/entity/player/Player;
+accessible method net/minecraft/world/inventory/AbstractFurnaceMenu canSmelt (Lnet/minecraft/world/item/ItemStack;)Z

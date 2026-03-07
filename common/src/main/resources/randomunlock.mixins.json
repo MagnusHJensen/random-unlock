@@ -4,7 +4,11 @@
   "package": "dk.magnusjensen.randomunlock.mixin",
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_18",
-  "mixins": [],
+  "mixins": [
+    "AbstractContainerMenuMixin",
+    "AbstractFurnaceMenuMixin",
+    "SlotMixin"
+  ],
   "client": [
   ],
   "server": [],
